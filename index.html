@@ -198,10 +198,10 @@
       }
 
       .hardcover-board {
-        aspect-ratio: auto;
+        aspect-ratio: 4 / 4.35;
         min-height: 0;
-        height: 100%;
-        max-height: none;
+        height: auto;
+        max-height: 74vh;
         width: 100%;
         padding: 6px 7px 8px 7px;
       }
@@ -329,7 +329,7 @@
         padding: 12px 13px 10px 13px;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        gap: 8px;
+        gap: 6px;
       }
       .mag-page.mobile-hidden {
         display: none;
@@ -981,41 +981,34 @@
 
             <div style="width:100%; height:198px; display:flex; align-items:center; justify-content:center;">
               <svg viewBox="0 0 340 220" style="width:100%; max-width:290px; height:100%; overflow:visible;">
-                <defs>
-                  <radialGradient id="emeraldShell" cx="35%" cy="28%" r="72%">
-                    <stop offset="0%" stop-color="#353A36"/>
-                    <stop offset="60%" stop-color="#191C1A"/>
-                    <stop offset="100%" stop-color="#0D0F0E"/>
-                  </radialGradient>
-                  <linearGradient id="brassSeam" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#9A7028"/>
-                    <stop offset="50%" stop-color="#F2CE7E"/>
-                    <stop offset="100%" stop-color="#9A7028"/>
-                  </linearGradient>
-                </defs>
+                <circle cx="170" cy="108" r="88" fill="none" stroke="#C9B99A" stroke-width="1.1" stroke-dasharray="4 5" opacity="0.72"/>
+                <circle cx="170" cy="108" r="64" fill="none" stroke="#F2CE7E" stroke-width="0.9" opacity="0.55"/>
 
-                <circle cx="170" cy="108" r="88" fill="none" stroke="#8A968E" stroke-width="1" stroke-dasharray="4 5" opacity="0.65"/>
-                <circle cx="170" cy="108" r="64" fill="none" stroke="#D6A954" stroke-width="0.7" opacity="0.45"/>
+                <ellipse cx="170" cy="186" rx="92" ry="14" fill="#8A968E" opacity="0.55"/>
+                <rect x="78" y="186" width="184" height="18" fill="#3B0D17" stroke="#C9B99A" stroke-width="1.2"/>
 
-                <ellipse cx="170" cy="186" rx="92" ry="14" fill="#8A968E" opacity="0.45"/>
-                <rect x="78" y="186" width="184" height="18" fill="#5C1A28" stroke="#8A968E" stroke-width="1"/>
-
+                <!-- Charging Case with Solid High-Contrast Shell -->
                 <g transform="translate(170, 148)">
-                  <rect x="-64" y="-38" width="128" height="76" rx="38" fill="url(#emeraldShell)" stroke="#8A968E" stroke-opacity="0.65" stroke-width="1.3"/>
-                  <path d="M -62 0 Q 0 13 62 0" fill="none" stroke="url(#brassSeam)" stroke-width="3.2"/>
-                  <circle cx="0" cy="6" r="2.5" fill="#F2CE7E"/>
+                  <rect x="-64" y="-38" width="128" height="76" rx="38" fill="#1E2220" stroke="#C9B99A" stroke-width="1.6"/>
+                  <path d="M -36 -25 Q 0 -33 36 -25" fill="none" stroke="rgba(250, 244, 232, 0.28)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M -62 0 Q 0 13 62 0" fill="none" stroke="#F2CE7E" stroke-width="3.4" stroke-linecap="round"/>
+                  <circle cx="0" cy="6.5" r="2.8" fill="#FAF4E8"/>
                 </g>
 
+                <!-- Left Earbud with Solid High-Contrast Shell -->
                 <g transform="translate(116, 68) rotate(-18)">
-                  <ellipse cx="0" cy="0" rx="19" ry="23" fill="url(#emeraldShell)" stroke="#8A968E" stroke-opacity="0.55" stroke-width="1.1"/>
-                  <ellipse cx="15" cy="7" rx="10" ry="12" fill="#101211"/>
-                  <path d="M -8 -18 Q 5 0 -8 18" fill="none" stroke="url(#brassSeam)" stroke-width="2.6"/>
+                  <ellipse cx="0" cy="0" rx="19" ry="23" fill="#1E2220" stroke="#C9B99A" stroke-width="1.4"/>
+                  <ellipse cx="15" cy="7" rx="10" ry="12" fill="#0B0D0C" stroke="#8A968E" stroke-width="0.8"/>
+                  <path d="M -8 -18 Q 5 0 -8 18" fill="none" stroke="#F2CE7E" stroke-width="2.8" stroke-linecap="round"/>
+                  <circle cx="-3" cy="-5" r="2" fill="#FAF4E8"/>
                 </g>
 
+                <!-- Right Earbud with Solid High-Contrast Shell -->
                 <g transform="translate(224, 68) rotate(18)">
-                  <ellipse cx="0" cy="0" rx="19" ry="23" fill="url(#emeraldShell)" stroke="#8A968E" stroke-opacity="0.55" stroke-width="1.1"/>
-                  <ellipse cx="-15" cy="7" rx="10" ry="12" fill="#101211"/>
-                  <path d="M 8 -18 Q -5 0 8 18" fill="none" stroke="url(#brassSeam)" stroke-width="2.6"/>
+                  <ellipse cx="0" cy="0" rx="19" ry="23" fill="#1E2220" stroke="#C9B99A" stroke-width="1.4"/>
+                  <ellipse cx="-15" cy="7" rx="10" ry="12" fill="#0B0D0C" stroke="#8A968E" stroke-width="0.8"/>
+                  <path d="M 8 -18 Q -5 0 8 18" fill="none" stroke="#F2CE7E" stroke-width="2.8" stroke-linecap="round"/>
+                  <circle cx="3" cy="-5" r="2" fill="#FAF4E8"/>
                 </g>
               </svg>
             </div>
@@ -1653,52 +1646,71 @@
       let isTurning = false;
       let selectedEditionIdx = 0;
       let audioCtx = null;
+      let cachedFlipBuffer = null;
 
-      function playPageFlipSound(direction = 'next') {
+      function ensureAudioReady() {
         try {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
+          if (!AudioContextClass) return null;
           if (!audioCtx) {
             audioCtx = new AudioContextClass();
           }
           if (audioCtx.state === 'suspended') {
             audioCtx.resume();
           }
-
-          const now = audioCtx.currentTime;
-          const duration = 0.24;
-          const sampleCount = Math.floor(audioCtx.sampleRate * duration);
-          const noiseBuffer = audioCtx.createBuffer(1, sampleCount, audioCtx.sampleRate);
-          const channelData = noiseBuffer.getChannelData(0);
-
-          for (let i = 0; i < sampleCount; i += 1) {
-            const progress = i / sampleCount;
-            const envelope = Math.sin(progress * Math.PI) * (1 - progress * 0.45);
-            channelData[i] = (Math.random() * 2 - 1) * envelope;
+          if (!cachedFlipBuffer) {
+            const duration = 0.16;
+            const sampleCount = Math.floor(audioCtx.sampleRate * duration);
+            cachedFlipBuffer = audioCtx.createBuffer(1, sampleCount, audioCtx.sampleRate);
+            const channelData = cachedFlipBuffer.getChannelData(0);
+            for (let i = 0; i < sampleCount; i += 1) {
+              const progress = i / sampleCount;
+              // Fast immediate attack (first 6ms) followed by crisp paper swish decay
+              const attack = Math.min(1, progress / 0.04);
+              const decay = Math.pow(1 - progress, 1.6);
+              channelData[i] = (Math.random() * 2 - 1) * attack * decay;
+            }
           }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
 
-          const noiseSource = audioCtx.createBufferSource();
-          noiseSource.buffer = noiseBuffer;
+      // Pre-warm audio hardware immediately on first touch, click, or keypress
+      ['pointerdown', 'touchstart', 'keydown'].forEach((evtName) => {
+        window.addEventListener(evtName, ensureAudioReady, { once: true, passive: true });
+      });
 
-          const bandpass = audioCtx.createBiquadFilter();
+      function playPageFlipSound(direction = 'next') {
+        try {
+          const ctx = ensureAudioReady();
+          if (!ctx || !cachedFlipBuffer) return;
+
+          const now = ctx.currentTime;
+          const duration = 0.16;
+
+          const noiseSource = ctx.createBufferSource();
+          noiseSource.buffer = cachedFlipBuffer;
+
+          const bandpass = ctx.createBiquadFilter();
           bandpass.type = 'bandpass';
-          bandpass.Q.setValueAtTime(1.4, now);
+          bandpass.Q.setValueAtTime(1.5, now);
           if (direction === 'prev') {
-            bandpass.frequency.setValueAtTime(1150, now);
-            bandpass.frequency.exponentialRampToValueAtTime(2200, now + duration);
+            bandpass.frequency.setValueAtTime(1250, now);
+            bandpass.frequency.exponentialRampToValueAtTime(2350, now + duration);
           } else {
-            bandpass.frequency.setValueAtTime(1950, now);
-            bandpass.frequency.exponentialRampToValueAtTime(950, now + duration);
+            bandpass.frequency.setValueAtTime(2150, now);
+            bandpass.frequency.exponentialRampToValueAtTime(1050, now + duration);
           }
 
-          const gainNode = audioCtx.createGain();
-          gainNode.gain.setValueAtTime(0.001, now);
-          gainNode.gain.linearRampToValueAtTime(0.28, now + 0.045);
+          const gainNode = ctx.createGain();
+          gainNode.gain.setValueAtTime(0.32, now);
           gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
           noiseSource.connect(bandpass);
           bandpass.connect(gainNode);
-          gainNode.connect(audioCtx.destination);
+          gainNode.connect(ctx.destination);
 
           noiseSource.start(now);
           noiseSource.stop(now + duration);
